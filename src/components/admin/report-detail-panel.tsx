@@ -92,7 +92,7 @@ export default function ReportDetailPanel({
           </div>
           <button
             type="button"
-            onClick={() => setShowToast(false)}
+            onClick={() => setToastVisible(false)}
             className="text-putih/80 hover:text-putih text-xs"
           >
             Tutup
