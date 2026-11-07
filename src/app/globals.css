@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+:root {
+  /* identitas */
+  --unma-biru: #0088D0;      /* bar header, garis, ikon, aksen besar */
+  --unma-biru-tua: #00629A;  /* tombol utama, tautan, teks biru di atas putih */
+  --unma-kuning: #F8D000;    /* aksen, sorotan, fokus */
+  --tinta: #201810;          /* teks utama */
+  --tinta-pudar: #5B6670;    /* teks sekunder */
+  --kertas: #F6F8FA;         /* latar halaman */
+  --putih: #FFFFFF;          /* permukaan form dan panel */
+  --garis: #D5DCE2;          /* pemisah tipis */
+
+  /* status */
+  --status-dikirim: #5B6670;
+  --status-diverifikasi: #0088D0;
+  --status-dikerjakan: #F8D000;
+  --status-selesai: #2E7D4F;
+  --status-ditolak: #E00010;
+
+  /* radius */
+  --radius-panel: 12px;
+  --radius-tombol: 10px;
+
+  /* elevasi */
+  --elev-1: 0 1px 2px rgba(32, 24, 16, 0.08);
+  --elev-2: 0 8px 24px rgba(32, 24, 16, 0.12);
+
+  /* gerak */
+  --dur-cepat: 150ms;
+  --dur-sedang: 250ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@theme {
+  --color-unma-biru: var(--unma-biru);
+  --color-unma-biru-tua: var(--unma-biru-tua);
+  --color-unma-kuning: var(--unma-kuning);
+  --color-tinta: var(--tinta);
+  --color-tinta-pudar: var(--tinta-pudar);
+  --color-kertas: var(--kertas);
+  --color-putih: var(--putih);
+  --color-garis: var(--garis);
+
+  --color-status-dikirim: var(--status-dikirim);
+  --color-status-diverifikasi: var(--status-diverifikasi);
+  --color-status-dikerjakan: var(--status-dikerjakan);
+  --color-status-selesai: var(--status-selesai);
+  --color-status-ditolak: var(--status-ditolak);
+
+  --font-barlow: var(--font-barlow-semi-condensed), "Arial Narrow", sans-serif;
+  --font-atkinson: var(--font-atkinson-hyperlegible), system-ui, sans-serif;
+  --font-sans: var(--font-atkinson-hyperlegible), system-ui, sans-serif;
+
+  --radius-panel: var(--radius-panel);
+  --radius-tombol: var(--radius-tombol);
+
+  --shadow-elev-1: var(--elev-1);
+  --shadow-elev-2: var(--elev-2);
+
+  --ease-unma: var(--ease);
+}
+
+body {
+  background-color: var(--kertas);
+  color: var(--tinta);
+  font-family: var(--font-atkinson-hyperlegible), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Bentuk khas potongan perisai */
+.perisai {
+  clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%);
+}
+
+/* Fokus keyboard terlihat */
+:focus-visible {
+  outline: 3px solid var(--unma-kuning);
+  outline-offset: 2px;
+}
+
+/* Keyframe animasi — hanya transform dan opacity, sesuai DESIGN.md */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Kelas bantu animasi masuk saat halaman pertama dimuat */
+.animate-fade-up {
+  animation: fadeUp var(--dur-sedang) var(--ease) both;
+}
+.animate-fade-in {
+  animation: fadeIn var(--dur-sedang) var(--ease) both;
+}
+.animate-scale-in {
+  animation: scaleIn var(--dur-sedang) var(--ease) both;
+}
+
+/* Delay animasi bertahap */
+.delay-1 { animation-delay: 80ms; }
+.delay-2 { animation-delay: 160ms; }
+.delay-3 { animation-delay: 240ms; }
+.delay-4 { animation-delay: 320ms; }
+
+/* Dukungan prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
