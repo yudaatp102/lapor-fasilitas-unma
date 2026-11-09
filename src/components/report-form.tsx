@@ -29,6 +29,54 @@ function calcProgress(
   ];
 }
 
+/** Kompres gambar di sisi klien untuk mempercepat upload dan hemat kuota mobile */
+async function compressImageIfNeeded(file: File): Promise<File> {
+  return new Promise((resolve) => {
+    if (file.size <= 1.5 * 1024 * 1024 && file.type === "image/jpeg") {
+      return resolve(file);
+    }
+    const img = new window.Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const maxDim = 1920;
+      let { width, height } = img;
+      if (width > maxDim || height > maxDim) {
+        if (width > height) {
+          height = Math.round((height * maxDim) / width);
+          width = maxDim;
+        } else {
+          width = Math.round((width * maxDim) / height);
+          height = maxDim;
+        }
+      }
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return resolve(file);
+      ctx.drawImage(img, 0, 0, width, height);
+      canvas.toBlob(
+        (blob) => {
+          if (blob && blob.size < file.size) {
+            const newName = file.name.replace(/\.[^.]+$/, ".jpg");
+            resolve(new File([blob], newName, { type: "image/jpeg" }));
+          } else {
+            resolve(file);
+          }
+        },
+        "image/jpeg",
+        0.82
+      );
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      resolve(file);
+    };
+    img.src = url;
+  });
+}
+
 export default function ReportForm({ buildings, categories }: ReportFormProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
@@ -65,14 +113,9 @@ export default function ReportForm({ buildings, categories }: ReportFormProps) {
   };
 
   // ── Upload foto ──
-  const handleFileSelection = (f: File | null) => {
+  const handleFileSelection = async (f: File | null) => {
     if (!f) return;
-    if (f.size > 5 * 1024 * 1024) {
-      setErrors((p) => ({ ...p, foto: "Foto terlalu besar (maks. 5 MB). Pilih foto yang lebih kecil." }));
-      return;
-    }
     const allowed = ["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"];
-    // Di beberapa perangkat mobile, f.type bisa kosong — fallback cek ekstensi file
     const ext = f.name.split(".").pop()?.toLowerCase() || "";
     const allowedExt = ["jpg", "jpeg", "png", "webp", "heic", "heif"];
     if (f.type && !allowed.includes(f.type.toLowerCase()) && !allowedExt.includes(ext)) {
@@ -83,10 +126,24 @@ export default function ReportForm({ buildings, categories }: ReportFormProps) {
       setErrors((p) => ({ ...p, foto: "Tipe tidak didukung. Pilih gambar JPG, PNG, atau WebP." }));
       return;
     }
+
+    // Kompres otomatis jika file besar (misal foto kamera smartphone)
+    let processedFile = f;
+    try {
+      processedFile = await compressImageIfNeeded(f);
+    } catch {
+      processedFile = f;
+    }
+
+    if (processedFile.size > 5 * 1024 * 1024) {
+      setErrors((p) => ({ ...p, foto: "Foto terlalu besar (maks. 5 MB). Pilih foto yang lebih kecil." }));
+      return;
+    }
+
     clearError("foto");
-    setFile(f);
+    setFile(processedFile);
     if (previewUrl) URL.revokeObjectURL(previewUrl);
-    setPreviewUrl(URL.createObjectURL(f));
+    setPreviewUrl(URL.createObjectURL(processedFile));
   };
 
   const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
