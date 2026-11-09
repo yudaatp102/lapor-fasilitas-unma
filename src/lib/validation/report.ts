@@ -9,6 +9,7 @@ export const ALLOWED_IMAGE_TYPES = [
   "image/png",
   "image/webp",
   "image/heic",
+  "image/heif",
 ];
 
 export const VALID_PRIORITAS = ["Sedang", "Tinggi", "Darurat"] as const;
@@ -118,7 +119,13 @@ export function validateReportInput(
     if (file.size > MAX_FILE_SIZE_BYTES) {
       errors.foto = "Foto terlalu besar (maks. 5 MB). Pilih foto yang lebih kecil.";
     }
-    if (!ALLOWED_IMAGE_TYPES.includes(file.type.toLowerCase())) {
+    // Di mobile, file.type bisa kosong — fallback ke ekstensi file
+    const fileExt = file.name.split(".").pop()?.toLowerCase() || "";
+    const ALLOWED_EXTENSIONS = ["jpg", "jpeg", "png", "webp", "heic", "heif"];
+    const typeOk = file.type
+      ? ALLOWED_IMAGE_TYPES.includes(file.type.toLowerCase())
+      : ALLOWED_EXTENSIONS.includes(fileExt);
+    if (!typeOk) {
       errors.foto = "Tipe file tidak didukung. Harap unggah file gambar (JPG, PNG, WebP).";
     }
   }

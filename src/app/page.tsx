@@ -146,69 +146,43 @@ export default function HomePage() {
             </p>
           </div>
 
-          {/* Alur status — Desktop: horizontal */}
-          <div className="hidden md:block" aria-hidden="false">
-            <div className="relative">
-              {/* Garis penghubung dasar */}
-              <div
-                className="absolute top-5 left-[2.75rem] right-[2.75rem] h-0.5 bg-garis"
-                aria-hidden="true"
+          {/* Grid kartu panduan — mobile: 1 kolom, desktop: 2 kolom */}
+          <ol className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {steps.map((step, i) => (
+              <li
+                key={step.label}
+                className="bg-putih border border-garis rounded-panel p-5 sm:p-6 flex items-start gap-4 shadow-elev-1 hover:border-unma-biru/40 transition-colors duration-cepat"
               >
-                {/* Garis terisi: tahap 1 sudah selesai (setelah lapor) */}
-                <div className="h-full bg-unma-biru w-1/3 transition-all duration-sedang" />
-              </div>
-
-              <ol className="relative grid grid-cols-4 gap-6">
-                {steps.map((step, i) => (
-                  <StepItem key={step.label} step={step} index={i} />
-                ))}
-              </ol>
-            </div>
-          </div>
-
-          {/* Mobile: vertikal */}
-          <div className="md:hidden">
-            <ol className="flex flex-col">
-              {steps.map((step, i) => (
-                <li key={step.label} className="flex items-start gap-4">
-                  <div className="flex flex-col items-center self-stretch">
-                    <span
-                      className={`w-9 h-9 rounded-full font-barlow font-bold text-base flex items-center justify-center shrink-0 transition-all duration-cepat
-                        ${step.state === "done"
-                          ? "bg-unma-biru text-putih shadow-elev-1"
-                          : step.state === "active"
-                          ? "bg-unma-biru text-putih ring-4 ring-unma-kuning shadow-elev-1"
-                          : "border-2 border-garis bg-kertas text-tinta-pudar"
-                        }`}
-                      aria-hidden="true"
-                    >
-                      {step.state === "done" ? (
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
-                        </svg>
-                      ) : (
-                        i + 1
-                      )}
-                    </span>
-                    {i < steps.length - 1 && (
-                      <div
-                        className={`w-0.5 grow my-1.5 min-h-[44px] ${step.state === "done" ? "bg-unma-biru" : "bg-garis"}`}
-                        aria-hidden="true"
-                      />
-                    )}
-                  </div>
-                  <div className={`pb-7 ${i === steps.length - 1 ? "pb-0" : ""}`}>
-                    <h3 className={`font-barlow font-bold text-lg ${step.state === "upcoming" ? "text-tinta-pudar" : "text-tinta"}`}>
-                      {step.label}
-                    </h3>
-                    <p className="mt-1 text-sm text-tinta-pudar leading-relaxed">
-                      {step.desc}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
+                {/* Nomor / ikon tahap */}
+                <span
+                  className={`w-10 h-10 rounded-full font-barlow font-bold text-lg flex items-center justify-center shrink-0 mt-0.5
+                    ${step.state === "done"
+                      ? "bg-unma-biru text-putih"
+                      : step.state === "active"
+                      ? "bg-unma-biru text-putih ring-4 ring-unma-kuning"
+                      : "border-2 border-garis bg-kertas text-tinta-pudar"
+                    }`}
+                  aria-hidden="true"
+                >
+                  {step.state === "done" ? (
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
+                    </svg>
+                  ) : (
+                    i + 1
+                  )}
+                </span>
+                <div>
+                  <h3 className={`font-barlow font-bold text-lg leading-tight ${step.state === "upcoming" ? "text-tinta-pudar" : "text-tinta"}`}>
+                    {step.label}
+                  </h3>
+                  <p className="mt-1.5 text-sm text-tinta-pudar leading-relaxed">
+                    {step.desc}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </section>
 
         {/* ——— FAQ Singkat ——— */}
@@ -294,35 +268,4 @@ const faqs = [
   },
 ];
 
-function StepItem({ step, index }: { step: Step; index: number }) {
-  return (
-    <li className="flex flex-col items-start">
-      <div className="flex items-center gap-3 mb-3.5">
-        <span
-          className={`w-10 h-10 rounded-full font-barlow font-bold text-lg flex items-center justify-center shrink-0 transition-all duration-cepat
-            ${step.state === "done"
-              ? "bg-unma-biru text-putih shadow-elev-1"
-              : step.state === "active"
-              ? "bg-unma-biru text-putih ring-4 ring-unma-kuning shadow-elev-1"
-              : "border-2 border-garis bg-kertas text-tinta-pudar"
-            }`}
-          aria-hidden="true"
-        >
-          {step.state === "done" ? (
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
-            </svg>
-          ) : (
-            index + 1
-          )}
-        </span>
-        <span className={`font-barlow font-bold text-lg ${step.state === "upcoming" ? "text-tinta-pudar" : "text-tinta"}`}>
-          {step.label}
-        </span>
-      </div>
-      <p className="text-sm text-tinta-pudar leading-relaxed">
-        {step.desc}
-      </p>
-    </li>
-  );
-}
+

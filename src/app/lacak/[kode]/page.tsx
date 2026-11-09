@@ -91,6 +91,7 @@ export default async function LacakDetailPage({ params }: LacakDetailPageProps) 
     year: "numeric",
     hour: "2-digit",
     minute: "2-digit",
+    timeZone: "Asia/Jakarta",
   }).format(new Date(report.created_at)) + " WIB";
 
   return (
@@ -136,7 +137,7 @@ export default async function LacakDetailPage({ params }: LacakDetailPageProps) 
 
             <div className="flex-1">
               <span className="text-xs font-semibold uppercase tracking-wider text-tinta-pudar block">
-                {report.room.gedung_nama} • Lantai {report.room.lantai}
+                {report.room.gedung_nama}{report.room.lantai != null ? ` • Lantai ${report.room.lantai}` : ""}
               </span>
               <h2 className="font-barlow text-xl sm:text-2xl font-bold text-tinta leading-snug mt-0.5">
                 {report.judul}

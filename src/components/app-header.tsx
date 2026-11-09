@@ -46,7 +46,7 @@ export default function AppHeader() {
             width={40}
             height={40}
             priority
-            className="h-10 w-10 shrink-0 object-contain"
+            className="h-10 w-10 shrink-0 object-contain mix-blend-multiply"
           />
           <div className="flex flex-col sm:flex-row sm:items-center sm:gap-2">
             <span className="font-barlow text-xl sm:text-2xl font-bold tracking-tight text-putih leading-tight">

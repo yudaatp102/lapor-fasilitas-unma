@@ -71,8 +71,15 @@ export default function ReportForm({ buildings, categories }: ReportFormProps) {
       setErrors((p) => ({ ...p, foto: "Foto terlalu besar (maks. 5 MB). Pilih foto yang lebih kecil." }));
       return;
     }
-    const allowed = ["image/jpeg", "image/png", "image/webp", "image/heic"];
-    if (!allowed.includes(f.type.toLowerCase())) {
+    const allowed = ["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"];
+    // Di beberapa perangkat mobile, f.type bisa kosong — fallback cek ekstensi file
+    const ext = f.name.split(".").pop()?.toLowerCase() || "";
+    const allowedExt = ["jpg", "jpeg", "png", "webp", "heic", "heif"];
+    if (f.type && !allowed.includes(f.type.toLowerCase()) && !allowedExt.includes(ext)) {
+      setErrors((p) => ({ ...p, foto: "Tipe tidak didukung. Pilih gambar JPG, PNG, atau WebP." }));
+      return;
+    }
+    if (!f.type && !allowedExt.includes(ext)) {
       setErrors((p) => ({ ...p, foto: "Tipe tidak didukung. Pilih gambar JPG, PNG, atau WebP." }));
       return;
     }
@@ -368,7 +375,7 @@ export default function ReportForm({ buildings, categories }: ReportFormProps) {
                 : errors.foto ? "border-status-ditolak bg-putih"
                 : "border-garis bg-putih hover:border-unma-biru/60 hover:bg-unma-biru/3"}`}>
             <input ref={fileInputRef} type="file"
-              accept="image/jpeg,image/png,image/webp,image/heic" capture="environment"
+              accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
               className="hidden"
               onChange={(e) => { if (e.target.files?.[0]) handleFileSelection(e.target.files[0]); }} />
             <div className={`w-14 h-14 rounded-full flex items-center justify-center mb-4 transition-colors ${isDragging ? "bg-unma-biru/15" : "bg-kertas"}`}>
@@ -416,7 +423,7 @@ export default function ReportForm({ buildings, categories }: ReportFormProps) {
                   Hapus
                 </button>
                 <input ref={fileInputRef} type="file"
-                  accept="image/jpeg,image/png,image/webp,image/heic" capture="environment"
+                  accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
                   className="hidden"
                   onChange={(e) => { if (e.target.files?.[0]) handleFileSelection(e.target.files[0]); }} />
               </div>

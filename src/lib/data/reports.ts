@@ -30,7 +30,7 @@ export interface ReportDetail {
   room: {
     kode: string;
     nama: string;
-    lantai: number;
+    lantai: number | null;
     gedung_nama: string;
   };
   category: {
@@ -132,7 +132,7 @@ export async function getReportByTrackingCode(
           room: {
             kode: displayKode,
             nama: displayRuang,
-            lantai: roomData?.lantai || 1,
+            lantai: roomData?.lantai ?? null,
             gedung_nama: displayGedung,
           },
           category: {
