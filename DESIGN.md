@@ -77,7 +77,7 @@ Aturan:
 
 ### Bentuk khas: potongan perisai
 
-Terinspirasi bentuk perisai pada logo UNMA. Dipakai untuk **lencana kode ruangan** dan **lencana status**, bukan untuk semua elemen.
+Terinspirasi bentuk perisai pada logo UNMA. Dipakai untuk **lencana kode ruangan**, **lencana status**, dan **lencana nomor urutan alur**, bukan untuk semua elemen.
 
 ```css
 .perisai {
@@ -85,7 +85,7 @@ Terinspirasi bentuk perisai pada logo UNMA. Dipakai untuk **lencana kode ruangan
 }
 ```
 
-Elemen lain memakai radius 12 px (panel, kolom form, dialog) dan 10 px (tombol). Hindari bentuk kapsul penuh dan kartu bulat besar yang identik.
+Elemen lain memakai radius 12 px (panel, kolom form, dialog) dan 10 px (tombol). Hindari bentuk kapsul penuh dan kartu bulat besar yang identik. Kartu hanya boleh dipakai untuk bagian alur pelaporan di beranda (daftar laporan tetap baris berpemisah). Penomoran diperbolehkan untuk urutan langkah nyata memakai lencana perisai.
 
 ### Lencana kode ruangan
 
@@ -153,6 +153,12 @@ Hanya animasikan `transform` dan `opacity` (dan lebar garis jalur status).
 - **Kolom form**: fokus menampilkan cincin kuning, validasi berjalan saat keluar dari kolom, pesan error muncul halus di bawah kolom.
 - **Baris laporan**: hover menampilkan latar tipis dan `--elev-1`, baris terpilih ditandai garis kiri kuning.
 
+### Kartu alur (beranda)
+Bagian alur pelaporan di beranda memakai 4 kartu berurutan dengan interaksi:
+- **Desktop (pointer: fine)**: satu pendengar `pointermove` pada bagian alur, dibatasi `requestAnimationFrame`. Menghitung jarak kursor ke tiap kartu (0 sampai 1 dalam radius sekitar 200 px) dan menyetel variabel CSS `--near`. Kartu naik hingga 6 px, membesar hingga 1.02, bayangan menguat, lencana nomor menjadi kuning (`--unma-kuning`), dan panah penghubung bergeser halus.
+- **HP dan layar sentuh**: kartu muncul bergantian (selisih 80 ms) saat masuk layar (`IntersectionObserver`), garis penghubung vertikal terisi mengikuti scroll, dan kartu yang diketuk menyala sebentar (300 ms).
+- **Aturan gerak**: hanya animasikan `transform` dan `opacity`, durasi 150 sampai 250 ms, easing dari token gerak (`var(--ease)`). Wajib menghormati `prefers-reduced-motion`. Tanpa pustaka animasi tambahan.
+
 ### Alur pelapor
 - Form bertingkat: memilih gedung langsung memfilter daftar ruangan.
 - Unggah foto: seret-dan-lepas atau ketuk untuk kamera, pratinjau langsung, kompres di sisi klien, indikator progres.
@@ -181,7 +187,7 @@ Hanya animasikan `transform` dan `opacity` (dan lebar garis jalur status).
 ## 5. Tata letak per halaman
 
 **Beranda (publik, mobile-first, satu kolom)**
-Bagian atas menampilkan dua aksi sejajar: tombol "Buat laporan" dan kolom "Masukkan kode lacak" dengan tombol "Lacak laporan". Di bawahnya, tiga langkah singkat (lapor, dicek admin, dikerjakan) memakai jalur status sebagai ilustrasi, bukan ikon dekoratif. Jangan membuat hero besar yang menunda aksi.
+Hero di bagian atas menampilkan pengenalan sistem, tombol utama "Buat laporan", dan di bawahnya satu baris kolom "Masukkan kode lacak" dengan tombol "Lacak laporan" untuk akses cepat. Di bawah hero, alur pelaporan menampilkan 4 kartu langkah interaktif dengan lencana perisai nomor dan ikon garis status (responsif: 4 kolom desktop, 2x2 tablet, 1 kolom vertikal di HP dengan garis penghubung yang terisi saat scroll). Diikuti bagian Pertanyaan umum (FAQ). Bagian dua kartu besar di bawah hero telah dihapus agar halaman lebih ringkas dan langsung fokus pada aksi.
 
 **Buat laporan**
 Satu kolom, maksimal lebar 560 px di desktop, rata kiri.
@@ -235,10 +241,10 @@ Nama prioritas: Rendah, Sedang, Tinggi, Darurat.
 
 ## 8. Yang dihindari
 
-- Kartu bulat identik dengan bayangan lembut dan latar gradasi.
+- Kartu bulat identik dengan bayangan lembut dan latar gradasi (kartu hanya diizinkan untuk 4 kartu alur pelaporan di beranda; daftar laporan tetap baris berpemisah tipis).
 - Latar krem dengan aksen terakota, atau latar hitam dengan hijau neon.
 - Label kecil huruf kapital semua di atas setiap judul.
-- Penomoran dekoratif (01, 02, 03). Penomoran hanya untuk urutan yang nyata, seperti tahap status.
+- Penomoran dekoratif (01, 02, 03). Penomoran hanya untuk urutan langkah nyata dengan lencana perisai (seperti alur pelaporan 1 sampai 4).
 - Tanda panah di akhir teks tombol atau tautan.
 - Animasi masuk di setiap bagian halaman, dan gerak apa pun yang tidak menjawab aksi pengguna.
 - Ikon dekoratif tanpa fungsi.
