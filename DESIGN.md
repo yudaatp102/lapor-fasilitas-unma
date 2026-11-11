@@ -187,7 +187,7 @@ Bagian alur pelaporan di beranda memakai 4 kartu berurutan dengan interaksi:
 ## 5. Tata letak per halaman
 
 **Beranda (publik, mobile-first, satu kolom)**
-Hero di bagian atas menampilkan pengenalan sistem, tombol utama "Buat laporan", dan di bawahnya satu baris kolom "Masukkan kode lacak" dengan tombol "Lacak laporan" untuk akses cepat. Di bawah hero, alur pelaporan menampilkan 4 kartu langkah interaktif dengan lencana perisai nomor dan ikon garis status (responsif: 4 kolom desktop, 2x2 tablet, 1 kolom vertikal di HP dengan garis penghubung yang terisi saat scroll). Diikuti bagian Pertanyaan umum (FAQ). Bagian dua kartu besar di bawah hero telah dihapus agar halaman lebih ringkas dan langsung fokus pada aksi.
+Hero di bagian atas menampilkan pengenalan sistem dan tombol utama "Buat laporan". Tepat di bawah hero, terdapat panel akses cepat pelacakan laporan berlatar putih dengan satu baris kolom kode lacak dan tombol "Lacak laporan". Diikuti bagian alur pelaporan yang menampilkan 4 kartu langkah interaktif dengan lencana perisai nomor dan ikon garis status (responsif: 4 kolom desktop, 2x2 tablet, 1 kolom vertikal di HP dengan garis penghubung yang terisi saat scroll). Diakhiri bagian Pertanyaan umum (FAQ).
 
 **Buat laporan**
 Satu kolom, maksimal lebar 560 px di desktop, rata kiri.

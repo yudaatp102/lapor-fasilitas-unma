@@ -49,20 +49,14 @@ export default function HomePage() {
             lacak, dan pantau progresnya hingga selesai.
           </p>
 
-          {/* Akses Cepat di Hero */}
-          <div className="animate-fade-up delay-3 mt-8 flex flex-col gap-6 max-w-xl">
-            {/* Tombol utama Buat laporan */}
-            <div>
-              <Link
-                href="/lapor"
-                className="min-h-[52px] px-8 inline-flex items-center justify-center rounded-tombol bg-unma-kuning text-tinta font-semibold text-base transition-all duration-cepat ease-unma hover:-translate-y-0.5 hover:shadow-elev-2 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-putih"
-              >
-                Buat laporan
-              </Link>
-            </div>
-
-            {/* Satu baris kolom Masukkan kode lacak dengan tombol Lacak laporan */}
-            <HomeTrackForm variant="hero" />
+          {/* CTA utama di Hero */}
+          <div className="animate-fade-up delay-3 mt-8">
+            <Link
+              href="/lapor"
+              className="min-h-[52px] px-8 inline-flex items-center justify-center rounded-tombol bg-unma-kuning text-tinta font-semibold text-base transition-all duration-cepat ease-unma hover:-translate-y-0.5 hover:shadow-elev-2 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-putih"
+            >
+              Buat laporan
+            </Link>
           </div>
         </div>
       </section>
@@ -71,6 +65,29 @@ export default function HomePage() {
           KONTEN UTAMA
       ══════════════════════════════════════════ */}
       <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 py-10 sm:py-14 flex-1 flex flex-col gap-12 sm:gap-16">
+
+        {/* ——— Akses Cepat Lacak Laporan ——— */}
+        <section
+          aria-labelledby="heading-lacak-cepat"
+          className="bg-putih border border-garis rounded-panel p-5 sm:p-7 shadow-elev-1 -mt-4 sm:-mt-8 relative z-20"
+        >
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div className="max-w-md">
+              <h2
+                id="heading-lacak-cepat"
+                className="font-barlow text-xl sm:text-2xl font-bold text-tinta leading-tight"
+              >
+                Sudah punya laporan? Lacak statusnya
+              </h2>
+              <p className="mt-1 text-sm text-tinta-pudar leading-relaxed">
+                Masukkan kode lacak yang Anda terima saat mengirim laporan untuk memantau progres perbaikan oleh tim sarpras.
+              </p>
+            </div>
+            <div className="w-full lg:max-w-md">
+              <HomeTrackForm variant="inline" />
+            </div>
+          </div>
+        </section>
 
         {/* ——— Alur Pelaporan (4 Kartu Interaktif) ——— */}
         <AlurPelaporan />
